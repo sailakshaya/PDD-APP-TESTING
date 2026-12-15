@@ -6,6 +6,6 @@
   "appium:appActivity": "com.filmhub.app.MainActivity",
   "appium:app": "D:/lax pdd/filmhub.apk",
   "appium:autoGrantPermissions": true,
-  "appium:noReset": false,
+  "appium:noReset": true,
   "appium:newCommandTimeout": 180
 }

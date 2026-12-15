@@ -4,12 +4,18 @@ const { execSync } = require('child_process');
 const { APP_ROOT } = require('../../test-data/fixtures/qa-utils');
 
 function resolveAdbPath() {
+  const exe = process.platform === 'win32' ? 'adb.exe' : 'adb';
+  const envSdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
+  if (envSdk) {
+    const candidate = path.join(envSdk, 'platform-tools', exe);
+    if (fs.existsSync(candidate)) return candidate;
+  }
   try {
     const lp = fs.readFileSync(path.join(APP_ROOT, 'android', 'local.properties'), 'utf8');
     const match = lp.match(/^sdk\.dir=(.+)$/m);
     if (match) {
       const sdkDir = match[1].trim().replace(/\\\\/g, '\\').replace(/\\:/g, ':');
-      const adb = path.join(sdkDir, 'platform-tools', 'adb.exe');
+      const adb = path.join(sdkDir, 'platform-tools', exe);
       if (fs.existsSync(adb)) return adb;
     }
   } catch {}

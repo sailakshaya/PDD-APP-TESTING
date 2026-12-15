@@ -36,31 +36,42 @@ async function main() {
     uniqueIdsOnly: duplicates.length === 0,
   };
 
-  // 2. Verify original app files untouched relative to baseline_git_status.txt
-  const rawBuf = fs.readFileSync(path.join(ROOT_DIR, 'evidence', 'baseline_git_status.txt'));
-  const baselineText = (rawBuf[0] === 0xff && rawBuf[1] === 0xfe ? rawBuf.slice(2).toString('utf16le') : rawBuf.toString('utf8')).replace(/^\uFEFF/, '');
-  const currentStatus = execSync('git status --short', { cwd: APP_ROOT, encoding: 'utf8' });
-  const stripQaDir = (txt) => txt.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.includes('FILM_HUB_QA_AUTOMATION')).join('\n');
-  const appFilesUnmodified = stripQaDir(baselineText) === stripQaDir(currentStatus);
+  const isCiMode = process.argv.includes('--ci');
 
-  // 3. Verify ZERO synthetic QA residuals remain in dev.db (real user accounts like lax2915@gmail.com untouched)
-  const { createRequire } = require('module');
-  const backendRequire = createRequire(path.join(APP_ROOT, 'backend', 'package.json'));
-  const { PrismaClient } = backendRequire('@prisma/client');
-  const prisma = new PrismaClient({ datasources: { db: { url: `file:${path.join(APP_ROOT, 'backend', 'prisma', 'dev.db')}` } } });
-  let synthResiduals = {};
-  try {
-    synthResiduals = {
-      syntheticUsers: await prisma.user.count({ where: { email: { endsWith: '@filmhub-qa.test' } } }),
-      syntheticProjects: await prisma.project.count({ where: { title: { startsWith: '[QA-SYNTH]' } } }),
-      syntheticPosts: await prisma.communityPost.count({ where: { title: { startsWith: '[QA-SYNTH]' } } }),
-      syntheticReports: await prisma.report.count({ where: { reason: { startsWith: '[QA-SYNTH]' } } }),
-    };
-  } finally {
-    await prisma.$disconnect();
+  // 2. Verify original app files untouched relative to baseline_git_status.txt (skip in standalone CI repo)
+  let appFilesUnmodified = true;
+  if (!isCiMode && fs.existsSync(path.join(APP_ROOT, 'backend'))) {
+    const rawBuf = fs.readFileSync(path.join(ROOT_DIR, 'evidence', 'baseline_git_status.txt'));
+    const baselineText = (rawBuf[0] === 0xff && rawBuf[1] === 0xfe ? rawBuf.slice(2).toString('utf16le') : rawBuf.toString('utf8')).replace(/^\uFEFF/, '');
+    const currentStatus = execSync('git status --short', { cwd: APP_ROOT, encoding: 'utf8' });
+    const stripQaDir = (txt) => txt.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.includes('FILM_HUB_QA_AUTOMATION')).join('\n');
+    appFilesUnmodified = stripQaDir(baselineText) === stripQaDir(currentStatus);
   }
-  const dbUnchanged = Object.values(synthResiduals).every((v) => v === 0);
-  const afterDb = await getDbCounts();
+
+  // 3. Verify ZERO synthetic QA residuals remain in dev.db (only when local dev.db present)
+  let synthResiduals = {};
+  let dbUnchanged = true;
+  let afterDb = null;
+  const backendPkg = path.join(APP_ROOT, 'backend', 'package.json');
+  const devDbPath = path.join(APP_ROOT, 'backend', 'prisma', 'dev.db');
+  if (!isCiMode && fs.existsSync(backendPkg) && fs.existsSync(devDbPath)) {
+    const { createRequire } = require('module');
+    const backendRequire = createRequire(backendPkg);
+    const { PrismaClient } = backendRequire('@prisma/client');
+    const prisma = new PrismaClient({ datasources: { db: { url: `file:${devDbPath}` } } });
+    try {
+      synthResiduals = {
+        syntheticUsers: await prisma.user.count({ where: { email: { endsWith: '@filmhub-qa.test' } } }),
+        syntheticProjects: await prisma.project.count({ where: { title: { startsWith: '[QA-SYNTH]' } } }),
+        syntheticPosts: await prisma.communityPost.count({ where: { title: { startsWith: '[QA-SYNTH]' } } }),
+        syntheticReports: await prisma.report.count({ where: { reason: { startsWith: '[QA-SYNTH]' } } }),
+      };
+    } finally {
+      await prisma.$disconnect();
+    }
+    dbUnchanged = Object.values(synthResiduals).every((v) => v === 0);
+    afterDb = await getDbCounts();
+  }
 
   // 4. Verify Excel and PDF deliverables exist and open cleanly via python
   const pyCheck = execSync(

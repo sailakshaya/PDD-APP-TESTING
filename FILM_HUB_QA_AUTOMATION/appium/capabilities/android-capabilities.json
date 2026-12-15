@@ -1,0 +1,11 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:deviceName": "Android Emulator or USB Device",
+  "appium:appPackage": "com.filmhub.app",
+  "appium:appActivity": "com.filmhub.app.MainActivity",
+  "appium:app": "D:/lax pdd/filmhub.apk",
+  "appium:autoGrantPermissions": true,
+  "appium:noReset": false,
+  "appium:newCommandTimeout": 180
+}

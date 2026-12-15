@@ -1,0 +1,32 @@
+{
+  "name": "film-hub-qa-automation",
+  "version": "1.0.0",
+  "description": "Independent end-to-end QA automation framework (Selenium, Appium, k6, Security, Vulnerability, Functional, UI/UX, Unit & Validation) for Film Hub without modifying application source.",
+  "private": true,
+  "scripts": {
+    "generate:cases": "node scripts/generate-all-test-cases.js",
+    "test:selenium": "node selenium/tests/run-selenium.js",
+    "test:appium": "node appium/tests/run-appium.js",
+    "test:performance": "node performance/scripts/run-performance.js",
+    "test:security": "node security/scripts/run-security.js",
+    "test:vulnerability": "node vulnerability/static-analysis/run-vulnerability.js",
+    "test:functional": "node functional-testing/run-functional.js",
+    "test:uiux": "node ui-ux-testing/run-uiux.js",
+    "test:unit": "node unit-testing/run-unit.js",
+    "test:validation": "node validation-testing/run-validation.js",
+    "test:all": "node scripts/run-all-suites.js",
+    "report:excel": "python scripts/generate-excel-reports.py",
+    "report:pdf": "python scripts/generate-pdf-reports.py",
+    "verify:qa": "node scripts/verify-qa-framework.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "selenium-webdriver": "^4.27.0",
+    "socket.io-client": "^4.8.1",
+    "webdriverio": "^9.4.0"
+  },
+  "devDependencies": {
+    "appium": "^2.13.1"
+  }
+}

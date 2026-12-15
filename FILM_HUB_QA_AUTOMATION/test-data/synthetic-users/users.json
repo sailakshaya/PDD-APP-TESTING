@@ -1,0 +1,27 @@
+{
+  "note": "Synthetic test identities for isolated Film Hub QA automation only.",
+  "domain": "filmhub-qa.test",
+  "roles": [
+    {
+      "alias": "qa_crew",
+      "role": "CREW",
+      "department": "Camera",
+      "primaryRole": "Cinematographer",
+      "dailyRate": 9500
+    },
+    {
+      "alias": "qa_producer",
+      "role": "PRODUCER",
+      "department": "Production",
+      "primaryRole": "Line Producer",
+      "dailyRate": 18000
+    },
+    {
+      "alias": "qa_director",
+      "role": "DIRECTOR",
+      "department": "Directing",
+      "primaryRole": "Director",
+      "dailyRate": 25000
+    }
+  ]
+}

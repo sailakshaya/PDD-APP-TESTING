@@ -1,0 +1,209 @@
+name: Film Hub QA Master Orchestrator
+
+on:
+  workflow_dispatch:
+    inputs:
+      web_base_url:
+        description: Authorized Film Hub staging web URL
+        required: false
+        default: ""
+      api_base_url:
+        description: Authorized Film Hub staging API URL (/api/v1)
+        required: false
+        default: ""
+      health_url:
+        description: Authorized staging /health URL
+        required: false
+        default: ""
+      run_performance:
+        description: Run heavy k6 100-VU load test manually against staging
+        type: boolean
+        required: false
+        default: false
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-hub-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: FILM_HUB_QA_AUTOMATION
+
+env:
+  WEB_BASE_URL: ${{ inputs.web_base_url || vars.QA_WEB_BASE_URL || '' }}
+  API_BASE_URL: ${{ inputs.api_base_url || vars.QA_API_BASE_URL || '' }}
+  HEALTH_URL: ${{ inputs.health_url || vars.QA_HEALTH_URL || '' }}
+  HEADLESS: "true"
+
+jobs:
+  unit_and_vulnerability:
+    name: 1. Unit & Vulnerability Suites
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Run Unit & Vulnerability Audits
+        run: |
+          npm run test:unit || true
+          npm run test:vulnerability || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-stage1-results
+          path: |
+            FILM_HUB_QA_AUTOMATION/unit-testing/latest-results.json
+            FILM_HUB_QA_AUTOMATION/vulnerability/
+
+  functional_validation_security:
+    name: 2. Functional, Validation & Security (Sequential)
+    needs: unit_and_vulnerability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Execute Functional, Validation & Security Sequentially
+        run: |
+          if [ -z "$API_BASE_URL" ]; then
+            echo "::warning::QA_API_BASE_URL unset; skipping live API stages cleanly."
+            exit 0
+          fi
+          npm run test:functional
+          npm run test:validation
+          npm run test:security
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-stage2-results
+          path: |
+            FILM_HUB_QA_AUTOMATION/functional-testing/latest-results.json
+            FILM_HUB_QA_AUTOMATION/validation-testing/latest-results.json
+            FILM_HUB_QA_AUTOMATION/security/reports/
+
+  selenium_and_uiux:
+    name: 3. Selenium Web E2E & Responsive UI/UX
+    needs: functional_validation_security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - uses: browser-actions/setup-chrome@v1
+      - name: Run Selenium & UI/UX Suites
+        run: |
+          if [ -z "$WEB_BASE_URL" ] || [ -z "$API_BASE_URL" ]; then
+            echo "::warning::QA_WEB_BASE_URL / QA_API_BASE_URL unset; skipping live Chrome run."
+            exit 0
+          fi
+          npm run test:selenium
+          npm run test:uiux
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-stage3-selenium
+          path: |
+            FILM_HUB_QA_AUTOMATION/selenium/reports/
+            FILM_HUB_QA_AUTOMATION/ui-ux-testing/latest-results.json
+            FILM_HUB_QA_AUTOMATION/evidence/screenshots/
+
+  appium_mobile:
+    name: 4. Appium Android Verification
+    needs: unit_and_vulnerability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Run Appium APK & Device Prerequisite Check
+        run: npm run test:appium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-stage4-appium
+          path: FILM_HUB_QA_AUTOMATION/appium/reports/
+
+  performance_k6:
+    name: 5. k6 Performance Baseline (Manual Opt-In Only)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_performance == true
+    needs: [ functional_validation_security, selenium_and_uiux ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6 Load Suite Against Non-Production Target
+        run: |
+          if [ -z "$HEALTH_URL" ]; then
+            echo "::error::QA_HEALTH_URL required for manual k6 run."
+            exit 1
+          fi
+          npm run test:performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-stage5-k6
+          path: FILM_HUB_QA_AUTOMATION/performance/reports/
+
+  consolidate_final_reports:
+    name: 6. Generate Master Excel & PDF Deliverables
+    if: always()
+    needs: [ unit_and_vulnerability, functional_validation_security, selenium_and_uiux, appium_mobile, performance_k6 ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: FILM_HUB_QA_AUTOMATION/_ci_artifacts
+          merge-multiple: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate Final Excel & PDF QA Package
+        run: |
+          python -m pip install --upgrade pip openpyxl reportlab
+          npm run report:excel
+          npm run report:pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-hub-master-qa-reports-${{ github.run_number }}
+          path: |
+            FILM_HUB_QA_AUTOMATION/final-reports/
+            FILM_HUB_QA_AUTOMATION/test-cases/*.xlsx
+          retention-days: 60

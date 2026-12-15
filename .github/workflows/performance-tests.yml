@@ -1,0 +1,94 @@
+name: Performance Load Testing (k6)
+
+on:
+  workflow_dispatch:
+    inputs:
+      health_url:
+        description: Authorized staging /health URL (NEVER production)
+        required: true
+      api_base_url:
+        description: Authorized staging /api/v1 URL (NEVER production)
+        required: true
+      vus:
+        description: Maximum virtual users (capped cleanly at 100 for safe baseline)
+        required: false
+        default: "100"
+      duration:
+        description: Baseline sustain window
+        required: false
+        default: "60s"
+      confirm_non_production:
+        description: Type STAGING_AUTHORIZED to confirm target is non-production
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: FILM_HUB_QA_AUTOMATION
+
+jobs:
+  k6-baseline:
+    name: k6 100-VU 60s Baseline & Latency Benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HEALTH_URL: ${{ inputs.health_url }}
+      API_BASE_URL: ${{ inputs.api_base_url }}
+
+    steps:
+      - name: Safety Gate – Reject unconfirmed or production targets
+        run: |
+          if [ "${{ inputs.confirm_non_production }}" != "STAGING_AUTHORIZED" ]; then
+            echo "::error::confirm_non_production must be set to STAGING_AUTHORIZED."
+            exit 1
+          fi
+          if echo "$HEALTH_URL $API_BASE_URL" | grep -qiE "(filmhub\.app|prod\.|production)"; then
+            echo "::error::Production URLs are prohibited for load testing."
+            exit 1
+          fi
+
+      - name: Checkout QA repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+
+      - name: Install QA dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Grafana k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 100-VU baseline & performance test suite
+        run: npm run test:performance
+
+      - name: Setup Python & generate Performance Analysis workbooks
+        if: always()
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build Excel & PDF performance reports
+        if: always()
+        run: |
+          python -m pip install --upgrade pip openpyxl reportlab
+          npm run report:excel
+          npm run report:pdf
+
+      - name: Upload k6 metrics & performance artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-performance-artifacts-${{ github.run_number }}
+          path: |
+            FILM_HUB_QA_AUTOMATION/performance/reports/
+            FILM_HUB_QA_AUTOMATION/evidence/execution-logs/
+            FILM_HUB_QA_AUTOMATION/final-reports/
+          retention-days: 30

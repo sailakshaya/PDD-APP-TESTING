@@ -1,0 +1,32 @@
+# Dependencies & caches
+node_modules/
+**/node_modules/
+.npm/
+npm-debug.log*
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment & credentials (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Temporary files & large media/execution caches
+*.tmp
+*.temp
+*.log
+evidence/videos/
+evidence/execution-logs/*.log
+!evidence/execution-logs/master-run-history.json
+!evidence/baseline_git_status.txt
+!evidence/qa-integrity-verification.json
+.DS_Store
+Thumbs.db

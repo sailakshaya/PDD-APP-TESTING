@@ -1,0 +1,141 @@
+{
+  "executedAt": "2026-12-15T06:56:15.462Z",
+  "totalDurationMs": 255715,
+  "history": [
+    {
+      "suite": "unit",
+      "status": "COMPLETED",
+      "durationMs": 21266,
+      "summary": {
+        "total": 60,
+        "executed": 7,
+        "passed": 7,
+        "failed": 0,
+        "blocked": 0,
+        "notExecuted": 53
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:52:21.014Z"
+    },
+    {
+      "suite": "vulnerability",
+      "status": "COMPLETED",
+      "durationMs": 26433,
+      "summary": {
+        "total": 300,
+        "executed": 10,
+        "passed": 7,
+        "failed": 3,
+        "blocked": 0,
+        "notExecuted": 290
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:52:47.449Z"
+    },
+    {
+      "suite": "functional",
+      "status": "COMPLETED",
+      "durationMs": 3025,
+      "summary": {
+        "total": 60,
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "blocked": 0,
+        "notExecuted": 50
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:52:50.475Z"
+    },
+    {
+      "suite": "validation",
+      "status": "COMPLETED",
+      "durationMs": 624,
+      "summary": {
+        "total": 200,
+        "executed": 20,
+        "passed": 19,
+        "failed": 1,
+        "blocked": 0,
+        "notExecuted": 180
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:52:51.100Z"
+    },
+    {
+      "suite": "security",
+      "status": "COMPLETED",
+      "durationMs": 3178,
+      "summary": {
+        "total": 300,
+        "executed": 17,
+        "passed": 17,
+        "failed": 0,
+        "blocked": 0,
+        "notExecuted": 283
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:52:54.280Z"
+    },
+    {
+      "suite": "selenium",
+      "status": "COMPLETED",
+      "durationMs": 50190,
+      "summary": {
+        "total": 300,
+        "executed": 45,
+        "passed": 45,
+        "failed": 0,
+        "blocked": 0,
+        "notExecuted": 255
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:53:44.472Z"
+    },
+    {
+      "suite": "uiux",
+      "status": "COMPLETED",
+      "durationMs": 25983,
+      "summary": {
+        "total": 60,
+        "executed": 12,
+        "passed": 12,
+        "failed": 0,
+        "blocked": 0,
+        "notExecuted": 48
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:54:10.456Z"
+    },
+    {
+      "suite": "appium",
+      "status": "COMPLETED",
+      "durationMs": 170,
+      "summary": {
+        "total": 300,
+        "executed": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 18,
+        "notExecuted": 280
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:54:10.628Z"
+    },
+    {
+      "suite": "performance",
+      "status": "COMPLETED",
+      "durationMs": 124795,
+      "summary": {
+        "total": 300,
+        "executed": 8,
+        "passed": 8,
+        "failed": 0,
+        "blocked": 0,
+        "notExecuted": 292
+      },
+      "errorMsg": "",
+      "timestamp": "2026-12-15T06:56:15.425Z"
+    }
+  ]
+}

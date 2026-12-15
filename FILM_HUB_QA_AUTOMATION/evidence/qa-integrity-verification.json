@@ -1,0 +1,41 @@
+{
+  "totalCatalogCases": 2130,
+  "countChecks": {
+    "selenium_300": true,
+    "appium_300": true,
+    "performance_300": true,
+    "security_300": true,
+    "vulnerability_300": true,
+    "functional_ge50": true,
+    "uiux_ge50": true,
+    "unit_ge50": true,
+    "validation_ge50": true,
+    "integration_ge50": true,
+    "crossBrowser_ge50": true,
+    "responsive_ge50": true,
+    "errorHandling_ge50": true,
+    "regression_ge50": true,
+    "uniqueIdsOnly": true
+  },
+  "appFilesUnmodified": true,
+  "dbUnchanged": true,
+  "synthResiduals": {
+    "syntheticUsers": 0,
+    "syntheticProjects": 0,
+    "syntheticPosts": 0,
+    "syntheticReports": 0
+  },
+  "afterDb": {
+    "timestamp": "2026-12-15T06:58:16.480Z",
+    "users": 16,
+    "profiles": 16,
+    "projects": 4,
+    "applications": 1,
+    "invitations": 0,
+    "messages": 6,
+    "notifications": 18,
+    "discussions": 3,
+    "orphanProfiles": 0
+  },
+  "reportVerification": "EXCEL_OK: 4 MASTER_SHEETS: 16\r\nPDF_HEADERS: [b'%PDF-', b'%PDF-']"
+}

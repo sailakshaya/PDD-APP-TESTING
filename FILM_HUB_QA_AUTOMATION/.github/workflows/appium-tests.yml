@@ -1,0 +1,119 @@
+name: Appium Android Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_download_url:
+        description: Optional authorized URL to download filmhub.apk for emulator testing
+        required: false
+        default: ""
+      api_base_url:
+        description: Authorized test API URL for mobile tests
+        required: false
+        default: ""
+  push:
+    branches: [ main ]
+    paths:
+      - 'FILM_HUB_QA_AUTOMATION/appium/**'
+      - '.github/workflows/appium-tests.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: FILM_HUB_QA_AUTOMATION
+
+jobs:
+  appium-android:
+    name: Android SDK, Appium 2 & Mobile Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout QA repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
+
+      - name: Install QA dependencies & Appium UiAutomator2 driver
+        run: |
+          npm ci --no-audit --no-fund
+          npx appium driver install uiautomator2 || true
+
+      - name: Check Android APK availability
+        id: apk_check
+        env:
+          APK_URL: ${{ inputs.apk_download_url || secrets.ANDROID_APK_URL || '' }}
+        run: |
+          mkdir -p ../apk_cache
+          if [ -n "$APK_URL" ]; then
+            curl -fsSL "$APK_URL" -o ../apk_cache/filmhub.apk
+            echo "APK_PATH=$(realpath ../apk_cache/filmhub.apk)" >> $GITHUB_OUTPUT
+            echo "HAS_APK=true" >> $GITHUB_OUTPUT
+          elif [ -f "../filmhub.apk" ]; then
+            echo "APK_PATH=$(realpath ../filmhub.apk)" >> $GITHUB_OUTPUT
+            echo "HAS_APK=true" >> $GITHUB_OUTPUT
+          else
+            echo "HAS_APK=false" >> $GITHUB_OUTPUT
+            echo "::warning::filmhub.apk not present in repo and ANDROID_APK_URL not configured; live emulator UI cases will remain honestly BLOCKED."
+          fi
+
+      - name: Run Appium prerequisite & capability suite (no APK/emulator fallback)
+        if: steps.apk_check.outputs.HAS_APK != 'true'
+        run: npm run test:appium
+
+      - name: Boot Android Emulator & execute Appium E2E (when APK provided)
+        if: steps.apk_check.outputs.HAS_APK == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            cd FILM_HUB_QA_AUTOMATION
+            npx appium --port 4723 --relaxed-security &
+            APPIUM_PID=$!
+            sleep 5
+            APK_PATH="${{ steps.apk_check.outputs.APK_PATH }}" API_BASE_URL="${{ inputs.api_base_url || vars.QA_API_BASE_URL || '' }}" npm run test:appium
+            kill $APPIUM_PID || true
+
+      - name: Setup Python reporting tools & build reports
+        if: always()
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Refresh reports with Appium status
+        if: always()
+        run: |
+          python -m pip install --upgrade pip openpyxl reportlab
+          npm run report:excel
+          npm run report:pdf
+
+      - name: Upload Appium logs, screenshots & reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-qa-artifacts-${{ github.run_number }}
+          path: |
+            FILM_HUB_QA_AUTOMATION/appium/reports/
+            FILM_HUB_QA_AUTOMATION/appium/screenshots/
+            FILM_HUB_QA_AUTOMATION/evidence/execution-logs/
+            FILM_HUB_QA_AUTOMATION/final-reports/
+          retention-days: 30

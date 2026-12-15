@@ -51,16 +51,16 @@ jobs:
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
           adb version
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
 
       - name: Install QA dependencies & Appium UiAutomator2 driver
         run: |
-          npm ci --no-audit --no-fund
+          npm install --no-audit --no-fund
           npx appium --version
           npx appium driver list --installed | grep -q uiautomator2 || npx appium driver install uiautomator2@3
           npx appium driver list --installed

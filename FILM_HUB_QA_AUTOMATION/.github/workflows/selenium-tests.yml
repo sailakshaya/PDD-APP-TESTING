@@ -42,26 +42,24 @@ jobs:
       - name: Checkout QA repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: FILM_HUB_QA_AUTOMATION/package-lock.json
 
       - name: Install QA dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Setup Google Chrome for Selenium
         uses: browser-actions/setup-chrome@v1
 
       - name: Setup Python reporting tools
+        if: always()
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install Python Excel & PDF dependencies
-        run: python -m pip install --upgrade pip openpyxl reportlab
 
       - name: Execute Selenium & UI/UX suites against authorized target
         id: run_sel
@@ -75,9 +73,10 @@ jobs:
           npm run test:selenium
           npm run test:uiux
 
-      - name: Generate Selenium & Master QA reports
+      - name: Install Python Excel & PDF dependencies & Generate reports
         if: always()
         run: |
+          python -m pip install --upgrade pip openpyxl reportlab
           npm run report:excel
           npm run report:pdf
 

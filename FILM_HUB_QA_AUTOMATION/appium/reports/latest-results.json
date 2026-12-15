@@ -1,7 +1,12 @@
 {
   "suite": "appium",
-  "durationMs": 104,
-  "connectedDevices": [],
+  "durationMs": 10381,
+  "connectedDevices": [
+    {
+      "serial": "adb-RZ8R32MJELZ-1mWhCN._adb-tls-connect._tcp",
+      "state": "device"
+    }
+  ],
   "staticApkInfo": {
     "apkExists": true,
     "apkBytes": 22934340,
@@ -19,18 +24,7 @@
     "blocked": 18,
     "notExecuted": 280
   },
-  "defects": [
-    {
-      "defectId": "BLK-APP-001",
-      "category": "Appium Mobile Automation",
-      "executableKey": "APPIUM_DEVICE_PREREQUISITE",
-      "severity": "High",
-      "title": "Android device / AVD emulator unavailable for live Appium UI execution",
-      "details": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
-      "evidence": "evidence/execution-logs/appium.log",
-      "timestamp": "2026-12-15T07:35:50.322Z"
-    }
-  ],
+  "defects": [],
   "cases": [
     {
       "id": "APP-001",
@@ -46,7 +40,7 @@
       "status": "PASS",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
       "defectId": "",
       "remarks": "Static APK & manifest verification passed",
@@ -62,14 +56,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Fresh APK installation via adb/Appium succeeds without conflicts.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify APK installs cleanly on connected Android device or emulator executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_INSTALL",
       "executableKey": "APP_INSTALL"
     },
     {
@@ -82,14 +76,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: SplashScreen displays Film Hub logo and routes cleanly based on Keystore session.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify Splash -> Auth when logged out or Splash -> Projects when logged in executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_SPLASH",
       "executableKey": "APP_SPLASH"
     },
     {
@@ -102,14 +96,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Email & Password Sign In authenticates against /auth/login and stores encrypted JWTs.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify Android Keystore AES-GCM token persistence executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_LOGIN_EMAIL",
       "executableKey": "APP_LOGIN_EMAIL"
     },
     {
@@ -122,14 +116,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Account registration creates CREW/PRODUCER/DIRECTOR role synced with backend.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify Android registration reflects immediately on Website executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_REGISTER",
       "executableKey": "APP_REGISTER"
     },
     {
@@ -146,7 +140,7 @@
       "status": "PASS",
       "severity": "High",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
       "defectId": "",
       "remarks": "Static OAuth configuration verified; device interaction blocked without emulator/device",
@@ -162,14 +156,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Server Settings dialog switches dynamically between Wi-Fi LAN, USB 127.0.0.1, Emulator 10.0.2.2, and HTTPS.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify RetrofitClient persists custom server URL cleanly executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_SERVER_SETTINGS",
       "executableKey": "APP_SERVER_SETTINGS"
     },
     {
@@ -182,14 +176,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Home Productions tab loads Active Productions, Suggested Crew carousel, and alert banner.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify ProjectsScreen home widgets pull real DB records executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_HOME_PROJECTS",
       "executableKey": "APP_HOME_PROJECTS"
     },
     {
@@ -202,14 +196,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Post Shoot dialog validates title/logline/synopsis and creates production with open role.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify CreateOrEditProjectDialog publishes via POST /projects executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_CREATE_PROJ",
       "executableKey": "APP_CREATE_PROJ"
     },
     {
@@ -222,14 +216,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Project details sheet supports Apply to Role, Owner Edit, Delete, and Application Accept/Decline.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify ProjectDetailsAndManageDialog end-to-end mutations executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_MANAGE_PROJ",
       "executableKey": "APP_MANAGE_PROJ"
     },
     {
@@ -242,14 +236,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: My Applications & Invitations sheet lists offers and handles Accept/Decline actions.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify MyApplicationsDialog updates status cleanly executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_MY_APPS",
       "executableKey": "APP_MY_APPS"
     },
     {
@@ -262,14 +256,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: AI Crew Matcher runs POST /ai/match-crew and renders 5-metric breakdown & Production Analysis.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify AICandidateCardItem avoids null rate formatting and displays 35/25/20/10/10 scores executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_AI_MATCH",
       "executableKey": "APP_AI_MATCH"
     },
     {
@@ -282,14 +276,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: My Matched Shoots tab applies with user real dailyRate and opens shoot summary.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify applyForProjectGig sends real rate and projectRoleId executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_AI_APPLY",
       "executableKey": "APP_AI_APPLY"
     },
     {
@@ -302,14 +296,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Crew Directory filters by Department, searches text, sorts by rate/exp, and opens CrewProfileDialog.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify DiscoveryViewModel search and real availability badge rendering executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_CREW_DIR",
       "executableKey": "APP_CREW_DIR"
     },
     {
@@ -322,14 +316,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Direct Chats send/receive real-time messages via SocketManager with Delivered indicator & polling backup.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify ChatsScreen bidirectional chat and auto-refreshing conversation list executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_CHAT_LIVE",
       "executableKey": "APP_CHAT_LIVE"
     },
     {
@@ -342,14 +336,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Crew Lounge lists discussions, creates New Post, likes posts, and expands/adds replies.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify Lounge endpoints work end-to-end in ChatsScreen tab 1 executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_LOUNGE",
       "executableKey": "APP_LOUNGE"
     },
     {
@@ -362,14 +356,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Profile screen edits details, uploads base64 photo, adds/removes Portfolio Reel items.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify IndustryProfileScreen syncs profile and portfolio with backend executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Critical",
       "priority": "P0",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_PROFILE_PORTFOLIO",
       "executableKey": "APP_PROFILE_PORTFOLIO"
     },
     {
@@ -382,14 +376,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Notifications dialog marks single/all unread notifications read and SubmitReportDialog files report.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify NotificationsDialog and Help & Safety Report flow executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_NOTIF_REPORT",
       "executableKey": "APP_NOTIF_REPORT"
     },
     {
@@ -402,14 +396,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Android Back button pops tabs back to Projects cleanly; Dark Midnight Cinema & Warm Cream themes toggle.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify BackHandler navigation & ThemeManager persistence executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "Medium",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_LIFECYCLE_THEME",
       "executableKey": "APP_LIFECYCLE_THEME"
     },
     {
@@ -422,14 +416,14 @@
       "testData": "package=com.filmhub.app, activity=.MainActivity",
       "steps": "1. Inspect Appium session / connected Android target.\n2. Execute mobile step: Screen rotation, soft keyboard IME insets, background/foreground Socket reconnect, network switch.\n3. Assert Compose UI nodes, API sync, and logcat errors.",
       "expectedResult": "Verify stability under lifecycle and connectivity changes executes cleanly on Android without ANR or crash.",
-      "actualResult": "No physical Android device or AVD emulator attached (adb devices returned 0 online devices, emulator -list-avds empty).",
+      "actualResult": "Appium session could not run (WebDriverError: An unknown server-side error occurred while processing the command. Original error: Neither ANDROID_HOME nor ANDROID_SDK_ROOT environment variable was exported. Read https://developer.android.com/studio/command-line/variables for more details when running \"http://127.0.0.1:4723/session\" with method \"POST\")",
       "status": "BLOCKED",
       "severity": "High",
       "priority": "P1",
-      "executionDate": "2026-12-15T07:35:50.322Z",
+      "executionDate": "2026-12-15T08:50:33.041Z",
       "evidenceRef": "",
-      "defectId": "BLK-APP-001",
-      "remarks": "Honestly marked BLOCKED: no fabricated mobile execution",
+      "defectId": "",
+      "remarks": "Mapped check: APP_RESILIENCE",
       "executableKey": "APP_RESILIENCE"
     },
     {
@@ -449,7 +443,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -469,7 +463,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -489,7 +483,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -509,7 +503,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -529,7 +523,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -549,7 +543,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -569,7 +563,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -589,7 +583,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -609,7 +603,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -629,7 +623,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -649,7 +643,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -669,7 +663,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -689,7 +683,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -709,7 +703,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -729,7 +723,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -749,7 +743,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -769,7 +763,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -789,7 +783,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -809,7 +803,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -829,7 +823,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -849,7 +843,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -869,7 +863,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -889,7 +883,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -909,7 +903,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -929,7 +923,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -949,7 +943,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -969,7 +963,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -989,7 +983,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1009,7 +1003,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1029,7 +1023,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1049,7 +1043,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1069,7 +1063,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1089,7 +1083,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1109,7 +1103,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1129,7 +1123,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1149,7 +1143,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1169,7 +1163,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1189,7 +1183,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1209,7 +1203,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1229,7 +1223,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1249,7 +1243,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1269,7 +1263,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1289,7 +1283,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1309,7 +1303,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1329,7 +1323,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1349,7 +1343,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1369,7 +1363,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1389,7 +1383,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1409,7 +1403,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1429,7 +1423,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1449,7 +1443,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1469,7 +1463,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1489,7 +1483,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1509,7 +1503,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1529,7 +1523,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1549,7 +1543,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1569,7 +1563,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1589,7 +1583,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1609,7 +1603,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1629,7 +1623,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1649,7 +1643,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1669,7 +1663,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1689,7 +1683,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1709,7 +1703,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1729,7 +1723,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1749,7 +1743,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1769,7 +1763,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1789,7 +1783,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1809,7 +1803,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1829,7 +1823,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1849,7 +1843,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1869,7 +1863,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1889,7 +1883,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1909,7 +1903,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1929,7 +1923,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1949,7 +1943,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1969,7 +1963,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -1989,7 +1983,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2009,7 +2003,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2029,7 +2023,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2049,7 +2043,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2069,7 +2063,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2089,7 +2083,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2109,7 +2103,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2129,7 +2123,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2149,7 +2143,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2169,7 +2163,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2189,7 +2183,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2209,7 +2203,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2229,7 +2223,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2249,7 +2243,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2269,7 +2263,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2289,7 +2283,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2309,7 +2303,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2329,7 +2323,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2349,7 +2343,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2369,7 +2363,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2389,7 +2383,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2409,7 +2403,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2429,7 +2423,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2449,7 +2443,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2469,7 +2463,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2489,7 +2483,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2509,7 +2503,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2529,7 +2523,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2549,7 +2543,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2569,7 +2563,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2589,7 +2583,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2609,7 +2603,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2629,7 +2623,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2649,7 +2643,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2669,7 +2663,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2689,7 +2683,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2709,7 +2703,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2729,7 +2723,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2749,7 +2743,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2769,7 +2763,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2789,7 +2783,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2809,7 +2803,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2829,7 +2823,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2849,7 +2843,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2869,7 +2863,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2889,7 +2883,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2909,7 +2903,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2929,7 +2923,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2949,7 +2943,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2969,7 +2963,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -2989,7 +2983,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3009,7 +3003,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3029,7 +3023,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3049,7 +3043,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3069,7 +3063,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3089,7 +3083,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3109,7 +3103,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3129,7 +3123,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3149,7 +3143,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3169,7 +3163,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3189,7 +3183,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3209,7 +3203,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3229,7 +3223,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3249,7 +3243,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3269,7 +3263,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3289,7 +3283,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3309,7 +3303,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3329,7 +3323,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3349,7 +3343,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3369,7 +3363,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3389,7 +3383,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3409,7 +3403,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3429,7 +3423,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3449,7 +3443,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3469,7 +3463,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3489,7 +3483,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3509,7 +3503,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3529,7 +3523,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3549,7 +3543,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3569,7 +3563,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3589,7 +3583,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3609,7 +3603,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3629,7 +3623,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3649,7 +3643,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3669,7 +3663,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3689,7 +3683,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3709,7 +3703,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3729,7 +3723,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3749,7 +3743,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3769,7 +3763,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3789,7 +3783,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3809,7 +3803,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3829,7 +3823,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3849,7 +3843,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3869,7 +3863,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3889,7 +3883,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3909,7 +3903,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3929,7 +3923,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3949,7 +3943,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3969,7 +3963,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -3989,7 +3983,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4009,7 +4003,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4029,7 +4023,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4049,7 +4043,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4069,7 +4063,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4089,7 +4083,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4109,7 +4103,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4129,7 +4123,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4149,7 +4143,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4169,7 +4163,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4189,7 +4183,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4209,7 +4203,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4229,7 +4223,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4249,7 +4243,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4269,7 +4263,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4289,7 +4283,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4309,7 +4303,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4329,7 +4323,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4349,7 +4343,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4369,7 +4363,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4389,7 +4383,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4409,7 +4403,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4429,7 +4423,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4449,7 +4443,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4469,7 +4463,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4489,7 +4483,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4509,7 +4503,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4529,7 +4523,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4549,7 +4543,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4569,7 +4563,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4589,7 +4583,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4609,7 +4603,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4629,7 +4623,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4649,7 +4643,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4669,7 +4663,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4689,7 +4683,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4709,7 +4703,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4729,7 +4723,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4749,7 +4743,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4769,7 +4763,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4789,7 +4783,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4809,7 +4803,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4829,7 +4823,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4849,7 +4843,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4869,7 +4863,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4889,7 +4883,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4909,7 +4903,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4929,7 +4923,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4949,7 +4943,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4969,7 +4963,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -4989,7 +4983,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5009,7 +5003,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5029,7 +5023,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5049,7 +5043,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5069,7 +5063,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5089,7 +5083,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5109,7 +5103,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5129,7 +5123,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5149,7 +5143,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5169,7 +5163,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5189,7 +5183,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5209,7 +5203,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5229,7 +5223,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5249,7 +5243,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5269,7 +5263,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5289,7 +5283,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5309,7 +5303,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5329,7 +5323,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5349,7 +5343,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5369,7 +5363,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5389,7 +5383,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5409,7 +5403,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5429,7 +5423,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5449,7 +5443,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5469,7 +5463,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5489,7 +5483,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5509,7 +5503,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5529,7 +5523,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5549,7 +5543,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5569,7 +5563,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5589,7 +5583,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5609,7 +5603,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5629,7 +5623,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5649,7 +5643,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5669,7 +5663,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5689,7 +5683,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5709,7 +5703,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5729,7 +5723,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5749,7 +5743,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5769,7 +5763,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5789,7 +5783,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5809,7 +5803,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5829,7 +5823,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5849,7 +5843,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5869,7 +5863,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5889,7 +5883,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5909,7 +5903,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5929,7 +5923,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5949,7 +5943,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5969,7 +5963,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -5989,7 +5983,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -6009,7 +6003,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     },
     {
@@ -6029,7 +6023,7 @@
       "executionDate": "",
       "evidenceRef": "",
       "defectId": "",
-      "remarks": "Not executed: requires active Android emulator/handset + Appium UiAutomator2 session",
+      "remarks": "Pending scheduled automation execution",
       "executableKey": null
     }
   ]

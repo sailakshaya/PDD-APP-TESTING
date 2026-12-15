@@ -1,0 +1,188 @@
+name: All Test Cases
+
+on:
+  workflow_dispatch:
+    inputs:
+      web_base_url:
+        description: Authorized Film Hub staging web URL (optional)
+        required: false
+        default: ""
+      api_base_url:
+        description: Authorized Film Hub staging API URL ending in /api/v1 (optional)
+        required: false
+        default: ""
+      health_url:
+        description: Authorized Film Hub staging /health URL (optional)
+        required: false
+        default: ""
+      run_live_suites:
+        description: Run live HTTP & Selenium suites when target URLs are configured
+        type: boolean
+        required: false
+        default: true
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: all-test-cases-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WEB_BASE_URL: ${{ inputs.web_base_url || vars.QA_WEB_BASE_URL || '' }}
+  API_BASE_URL: ${{ inputs.api_base_url || vars.QA_API_BASE_URL || '' }}
+  HEALTH_URL: ${{ inputs.health_url || vars.QA_HEALTH_URL || '' }}
+  HEADLESS: "true"
+
+jobs:
+  all-test-cases:
+    name: Execute All Test Suites & Upload 4 Excel Reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect QA automation root directory
+        id: qa_env
+        shell: bash
+        run: |
+          if [ -d "FILM_HUB_QA_AUTOMATION" ]; then
+            echo "qa_dir=FILM_HUB_QA_AUTOMATION" >> "$GITHUB_OUTPUT"
+          elif [ -f "package.json" ] && [ -d "scripts" ]; then
+            echo "qa_dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::FILM_HUB_QA_AUTOMATION directory not found in repository."
+            exit 1
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Setup Python 3.11 & Excel/PDF Reporting Dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python Excel & PDF Libraries
+        run: python -m pip install --upgrade pip openpyxl reportlab
+
+      - name: Install QA Automation Dependencies
+        working-directory: ${{ steps.qa_env.outputs.qa_dir }}
+        run: npm install --no-audit --no-fund
+
+      - name: Setup Google Chrome (for Selenium & UI/UX Suites)
+        if: env.WEB_BASE_URL != '' && env.API_BASE_URL != ''
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Prepare Full-Stack Backend & Android Gradle Cache (if present in repo)
+        if: hashFiles('backend/package.json') != ''
+        shell: bash
+        run: |
+          cd backend
+          npm ci --no-audit --no-fund
+          npm run prisma:generate:sqlite || npm run prisma:generate || true
+          if [ -d "../android" ] && [ -f "../android/gradlew" ]; then
+            chmod +x ../android/gradlew
+          fi
+
+      - name: Setup Java 17 & Warm Android Test Cache (if android/ present)
+        if: hashFiles('android/gradlew') != ''
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Pre-populate Android Unit Test Dependencies (if android/ present)
+        if: hashFiles('android/gradlew') != ''
+        shell: bash
+        run: |
+          cd android
+          ./gradlew testDebugUnitTest --no-daemon || true
+
+      - name: Run Offline Unit, Vulnerability & Static APK Suites
+        working-directory: ${{ steps.qa_env.outputs.qa_dir }}
+        continue-on-error: true
+        run: |
+          npm run test:unit
+          npm run test:vulnerability
+          npm run test:appium
+
+      - name: Run Live API, Security, Selenium & UI/UX Suites (when target URLs configured)
+        if: env.WEB_BASE_URL != '' && env.API_BASE_URL != '' && (github.event_name != 'workflow_dispatch' || inputs.run_live_suites == true)
+        working-directory: ${{ steps.qa_env.outputs.qa_dir }}
+        continue-on-error: true
+        run: |
+          npm run test:functional
+          npm run test:validation
+          npm run test:security
+          npm run test:selenium
+          npm run test:uiux
+
+      - name: Note Skipped Live Stages When Staging URLs Unset
+        if: env.WEB_BASE_URL == '' || env.API_BASE_URL == ''
+        shell: bash
+        run: |
+          echo "::notice::QA_WEB_BASE_URL / QA_API_BASE_URL not configured. Generating Excel reports from offline suites + repository test results."
+
+      - name: Generate All 4 Test Excel Sheet Reports & Summary PDFs
+        if: always()
+        working-directory: ${{ steps.qa_env.outputs.qa_dir }}
+        run: |
+          npm run report:excel
+          npm run report:pdf
+          node scripts/verify-qa-framework.js --ci
+
+      - name: Summarize Artifacts in Job Summary
+        if: always()
+        working-directory: ${{ steps.qa_env.outputs.qa_dir }}
+        shell: bash
+        run: |
+          {
+            echo "## All Test Cases — Excel Report Artifacts"
+            echo ""
+            echo "| Report File | Size |"
+            echo "| --- | --- |"
+            for f in \
+              final-reports/FILM_HUB_MASTER_QA_REPORT.xlsx \
+              final-reports/DEFECT_ANALYSIS_REPORT.xlsx \
+              final-reports/PERFORMANCE_ANALYSIS_REPORT.xlsx \
+              final-reports/SECURITY_VULNERABILITY_REPORT.xlsx; do
+              if [ -f "$f" ]; then
+                echo "| \`$(basename "$f")\` | $(wc -c < "$f") bytes |"
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload All 4 Test Excel Sheet Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-test-cases-excel-reports-${{ github.run_number }}
+          path: |
+            ${{ steps.qa_env.outputs.qa_dir }}/final-reports/FILM_HUB_MASTER_QA_REPORT.xlsx
+            ${{ steps.qa_env.outputs.qa_dir }}/final-reports/DEFECT_ANALYSIS_REPORT.xlsx
+            ${{ steps.qa_env.outputs.qa_dir }}/final-reports/PERFORMANCE_ANALYSIS_REPORT.xlsx
+            ${{ steps.qa_env.outputs.qa_dir }}/final-reports/SECURITY_VULNERABILITY_REPORT.xlsx
+          if-no-files-found: error
+          retention-days: 60
+
+      - name: Upload Individual Category Test Case Workbooks & PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-test-cases-category-sheets-${{ github.run_number }}
+          path: |
+            ${{ steps.qa_env.outputs.qa_dir }}/test-cases/*.xlsx
+            ${{ steps.qa_env.outputs.qa_dir }}/final-reports/*.pdf
+          if-no-files-found: warn
+          retention-days: 60

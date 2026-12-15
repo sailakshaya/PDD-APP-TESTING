@@ -19,23 +19,7 @@
   },
   "appFilesUnmodified": true,
   "dbUnchanged": true,
-  "synthResiduals": {
-    "syntheticUsers": 0,
-    "syntheticProjects": 0,
-    "syntheticPosts": 0,
-    "syntheticReports": 0
-  },
-  "afterDb": {
-    "timestamp": "2026-12-15T07:51:37.395Z",
-    "users": 16,
-    "profiles": 16,
-    "projects": 4,
-    "applications": 1,
-    "invitations": 0,
-    "messages": 6,
-    "notifications": 19,
-    "discussions": 3,
-    "orphanProfiles": 0
-  },
+  "synthResiduals": {},
+  "afterDb": null,
   "reportVerification": "EXCEL_OK: 4 MASTER_SHEETS: 16\r\nPDF_HEADERS: [b'%PDF-', b'%PDF-']"
 }

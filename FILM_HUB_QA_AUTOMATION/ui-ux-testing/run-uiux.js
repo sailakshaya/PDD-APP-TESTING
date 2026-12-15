@@ -13,10 +13,21 @@ async function checkViewport(driver, width, height, url) {
   await driver.get(url);
   await driver.sleep(1000);
   return driver.executeScript(`
+    const navEls = Array.from(document.querySelectorAll('header nav a, header a[href="/projects/new"], header a[href="/login"], header a[href="/register"]'))
+      .filter((el) => el.getClientRects().length > 0);
+    const wrappedNavItems = navEls
+      .filter((el) => {
+        const span = el.querySelector('span');
+        const target = span || el;
+        return el.getBoundingClientRect().height > 42 || target.getClientRects().length > 1;
+      })
+      .map((el) => el.innerText.trim());
     return {
       innerWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       overflowX: document.documentElement.scrollWidth - window.innerWidth,
+      wrappedNavItems,
+      wrappedNavCount: wrappedNavItems.length,
       h1Font: (document.querySelector('h1') && getComputedStyle(document.querySelector('h1')).fontFamily) || 'none',
       bodyBg: getComputedStyle(document.body).backgroundColor,
       brokenImages: Array.from(document.querySelectorAll('img')).filter(i => i.complete && i.naturalWidth === 0).length,
@@ -84,8 +95,8 @@ async function main() {
       uiuxCases,
       'UI/UX Testing',
       'UIUX_DESKTOP_LIGHT',
-      desktopMetrics.overflowX <= 4 && desktopMetrics.brokenImages === 0,
-      `Desktop 1440x900: overflowX=${desktopMetrics.overflowX}px, brokenImages=${desktopMetrics.brokenImages}, links=${desktopMetrics.linksCount}, buttons=${desktopMetrics.buttonsCount}, themeToggle=${toggledTheme}`,
+      desktopMetrics.overflowX <= 4 && desktopMetrics.brokenImages === 0 && desktopMetrics.wrappedNavCount === 0,
+      `Desktop 1440x900: overflowX=${desktopMetrics.overflowX}px, wrappedNav=${desktopMetrics.wrappedNavCount}, brokenImages=${desktopMetrics.brokenImages}, links=${desktopMetrics.linksCount}, buttons=${desktopMetrics.buttonsCount}, themeToggle=${toggledTheme}`,
       shotDesktop
     );
 
@@ -105,8 +116,8 @@ async function main() {
         respCases,
         'Responsive Testing',
         bp.key,
-        m.overflowX <= 4 && m.brokenImages === 0,
-        `${bp.name} on ${bp.path}: scrollWidth=${m.scrollWidth}, innerWidth=${m.innerWidth}, overflowX=${m.overflowX}, brokenImages=${m.brokenImages}`,
+        m.overflowX <= 4 && m.brokenImages === 0 && m.wrappedNavCount === 0,
+        `${bp.name} on ${bp.path}: scrollWidth=${m.scrollWidth}, innerWidth=${m.innerWidth}, overflowX=${m.overflowX}, wrappedNav=${m.wrappedNavCount}, brokenImages=${m.brokenImages}`,
         shot
       );
     }

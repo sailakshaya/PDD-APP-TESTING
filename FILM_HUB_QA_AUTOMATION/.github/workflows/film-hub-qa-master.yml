@@ -149,8 +149,8 @@ jobs:
       - run: |
           npm install --no-audit --no-fund
           npx appium --version
-          npx appium driver list --installed | grep -q uiautomator2 || npx appium driver install uiautomator2@3
-          npx appium driver list --installed
+          npx appium driver list --installed 2>&1 | grep -q uiautomator2 || npx appium driver install uiautomator2@3
+          npx appium driver list --installed 2>&1
       - name: Run Appium APK & Device Prerequisite Check
         run: npm run test:appium
       - uses: actions/upload-artifact@v4

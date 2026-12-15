@@ -2,7 +2,6 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const { ROOT_DIR, APP_ROOT } = require('../test-data/fixtures/qa-utils');
-const { getDbCounts } = require('./snapshot-db');
 
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'test-cases', 'catalog.json'), 'utf8'));
@@ -70,6 +69,7 @@ async function main() {
       await prisma.$disconnect();
     }
     dbUnchanged = Object.values(synthResiduals).every((v) => v === 0);
+    const { getDbCounts } = require('./snapshot-db');
     afterDb = await getDbCounts();
   }
 
